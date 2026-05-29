@@ -1,0 +1,242 @@
+"'ba6287f5-e9af-4e98-8e95-b13261fd88b7' As TestSuite":
+    Description: =""
+    DisplayName: ="Suite(use case 2)"
+
+    "'72595ed3-57d9-4074-b2b1-473e1584175c' As TestCase":
+        Description: =""
+        DisplayName: ="Captain Login"
+
+        Step1 As TestStep:
+            Description: ="Set 'usernameField'.Text to ""Jayden Park"""
+            Screen: =Sign in/ sign up
+            Value: =SetProperty('usernameField'.Text, "Jayden Park")
+
+        Step2 As TestStep:
+            Description: ="Set 'passwordField'.Text to ""iamcaptain"""
+            Screen: =Sign in/ sign up
+            Value: =SetProperty('passwordField'.Text, "iamcaptain")
+
+        Step3 As TestStep:
+            Description: ="Select 'Button1'"
+            Screen: =Sign in/ sign up
+            Value: =Select('Button1')
+
+        Step4 As TestStep:
+            Description: ="Confirms sign-in worked"
+            Value: =Assert(App.ActiveScreen.Name = "Role Selection Screen", "Login should navigate to Role Selection")
+
+        Step5 As TestStep:
+            Description: ="Select 'MemberButton_1'"
+            Screen: =Role Selection Screen
+            Value: =Select('MemberButton_1')
+
+        Step6 As TestStep:
+            Description: ="Set 'captainIdField'.Text to ""100001"""
+            Screen: =Captain ID Screen
+            Value: =SetProperty('captainIdField'.Text, "100001")
+
+        Step7 As TestStep:
+            Description: ="Select 'enterButton'"
+            Screen: =Captain ID Screen
+            Value: =Select('enterButton')
+
+        Step8 As TestStep:
+            Description: ="Assert navigation"
+            Value: =Assert(App.ActiveScreen.Name = "CaptainHomescreen", "Valid Captain ID should navigate to Captain Homescreen")
+
+    "'12f6175a-a37b-4499-84de-00347b111184' As TestCase":
+        Description: =""
+        DisplayName: ="View Report"
+
+        Step1 As TestStep:
+            Description: ="Set 'usernameField'.Text to ""Jayden Park"""
+            Screen: =Sign in/ sign up
+            Value: =SetProperty('usernameField'.Text, "Jayden Park")
+
+        Step2 As TestStep:
+            Description: ="Set 'passwordField'.Text to ""iamcaptain"""
+            Screen: =Sign in/ sign up
+            Value: =SetProperty('passwordField'.Text, "iamcaptain")
+
+        Step3 As TestStep:
+            Description: ="Select 'Button1'"
+            Screen: =Sign in/ sign up
+            Value: =Select('Button1')
+
+        Step4 As TestStep:
+            Description: ="Select 'MemberButton_1'"
+            Screen: =Role Selection Screen
+            Value: =Select('MemberButton_1')
+
+        Step5 As TestStep:
+            Description: ="Select 'Label55'"
+            Screen: =Captain ID Screen
+            Value: =Select('Label55')
+
+        Step6 As TestStep:
+            Description: ="Set 'captainIdField'.Text to ""100001"""
+            Screen: =Captain ID Screen
+            Value: =SetProperty('captainIdField'.Text, "100001")
+
+        Step7 As TestStep:
+            Description: ="Select 'enterButton'"
+            Screen: =Captain ID Screen
+            Value: =Select('enterButton')
+
+        Step8 As TestStep:
+            Description: ="Confirms captain login complete"
+            Value: =Assert(App.ActiveScreen.Name = "CaptainHomescreen", "Valid Captain ID should reach Captain Homescreen")
+
+        Step9 As TestStep:
+            Description: ="Select 'btnConditionalReportView' in row 1 in 'IncidentDashboard_1'"
+            Screen: =CaptainHomescreen
+            Value: =Select('Incidents gallery_1', 1, 'btnConditionalReportView')
+
+        Step10 As TestStep:
+            Description: ="Confirms the view report button works"
+            Value: =Assert(App.ActiveScreen.Name = "ConfirmationPage", "btnConditionalReportView should navigate to Confirmation Page")
+
+        Step11 As TestStep:
+            Description: ="Select 'Icon6_1'"
+            Screen: =ConfirmationPage
+            Value: =Select('Icon6_1')
+
+        Step12 As TestStep:
+            Description: ="Confirms back nav from Confirmation"
+            Value: =Assert(App.ActiveScreen.Name = "AssigningVolunteers", "Icon6_1 back should navigate to Assigning Volunteers")
+
+        Step13 As TestStep:
+            Description: ="Select 'Icon6'"
+            Screen: =AssigningVolunteers
+            Value: =Select('Icon6')
+
+        Step14 As TestStep:
+            Description: ="Confirms full back navigation chain"
+            Value: =Assert(App.ActiveScreen.Name = "CaptainHomescreen", "Icon6 back should return to Captain Homescreen")
+
+    "'368ad4db-816c-4e72-9b82-d80400864a68' As TestCase":
+        Description: =""
+        DisplayName: ="Assign Unit"
+
+        Step1 As TestStep:
+            Description: ="Set 'usernameField'.Text to ""Jayden Park"""
+            Screen: =Sign in/ sign up
+            Value: =SetProperty('usernameField'.Text, "Jayden Park")
+
+        Step2 As TestStep:
+            Description: ="Set 'passwordField'.Text to ""iamcaptain"""
+            Screen: =Sign in/ sign up
+            Value: =SetProperty('passwordField'.Text, "iamcaptain")
+
+        Step3 As TestStep:
+            Description: ="Select 'Button1'"
+            Screen: =Sign in/ sign up
+            Value: =Select('Button1')
+
+        Step4 As TestStep:
+            Description: ="Select 'MemberButton_1'"
+            Screen: =Role Selection Screen
+            Value: =Select('MemberButton_1')
+
+        Step5 As TestStep:
+            Description: ="Set 'captainIdField'.Text to ""100001"""
+            Screen: =Captain ID Screen
+            Value: =SetProperty('captainIdField'.Text, "100001")
+
+        Step6 As TestStep:
+            Description: ="Select 'enterButton'"
+            Screen: =Captain ID Screen
+            Value: =Select('enterButton')
+
+        Step7 As TestStep:
+            Description: ="Confirms captain login complete"
+            Value: =Assert(App.ActiveScreen.Name = "CaptainHomescreen", "Captain ID should land on Captain Homescreen")
+
+        Step8 As TestStep:
+            Description: ="Select 'btnAssignUnit' in row 1 in 'IncidentDashboard_1'"
+            Screen: =CaptainHomescreen
+            Value: =Select('Incidents gallery_1', 2, 'btnAssignUnit')
+
+        Step9 As TestStep:
+            Description: ="Confirms navigation"
+            Value: =Assert(App.ActiveScreen.Name = "AssigningVolunteers", "btnAssignUnit should navigate to Assigning Volunteers")
+
+        Step10 As TestStep:
+            Description: ="Set 'TextInput1_1'.Text to ""se"""
+            Screen: =AssigningVolunteers
+            Value: =SetProperty('TextInput1_1'.Text, "se")
+
+        Step11 As TestStep:
+            Description: ="Select 'Button6' in row 1 in 'Gallery5'"
+            Screen: =AssigningVolunteers
+            Value: =Select('Gallery5', 1, 'Button6')
+
+        Step12 As TestStep:
+            Description: ="Confirms select works"
+            Value: =Assert(CountRows(colSelectedAssignVolunteers) = 1, "First volunteer should be added to selection")
+
+        Step13 As TestStep:
+            Description: ="Set 'TextInput1_1'.Text to ""cas"""
+            Screen: =AssigningVolunteers
+            Value: =SetProperty('TextInput1_1'.Text, "cas")
+
+        Step14 As TestStep:
+            Description: ="Select 'Button6' in row 1 in 'Gallery5'"
+            Screen: =AssigningVolunteers
+            Value: =Select('Gallery5', 1, 'Button6')
+
+        Step15 As TestStep:
+            Description: ="Confirms second select"
+            Value: =Assert(CountRows(colSelectedAssignVolunteers) = 2, "Second volunteer should be added to selection")
+
+        Step16 As TestStep:
+            Description: ="Set 'TextInput1_1'.Text to """""
+            Screen: =AssigningVolunteers
+            Value: =SetProperty('TextInput1_1'.Text, "")
+
+        Step17 As TestStep:
+            Description: ="Select 'Button24'"
+            Screen: =AssigningVolunteers
+            Value: =Select('Button24')
+
+        Step18 As TestStep:
+            Description: ="confirms assignment went through"
+            Value: =Assert(App.ActiveScreen.Name = "ConfirmationPage", "Deploy should navigate to Confirmation Page")
+
+        Step19 As TestStep:
+            Description: ="Select 'Button25'"
+            Screen: =ConfirmationPage
+            Value: =Select('Button25')
+
+        Step20 As TestStep:
+            Description: ="Confirms full flow complete"
+            Value: =Assert(App.ActiveScreen.Name = "CaptainHomescreen", "Done should return to Captain Homescreen")
+
+    "'27209e75-fafb-4b98-a140-5d11e38a66ea' As TestCase":
+        Description: =""
+        DisplayName: ="Volunteer cant acces as captain "
+
+        Step1 As TestStep:
+            Description: ="Set 'usernameField'.Text to ""Benjamin Foster"""
+            Screen: =Sign in/ sign up
+            Value: =SetProperty('usernameField'.Text, "Benjamin Foster")
+
+        Step2 As TestStep:
+            Description: ="Set 'passwordField'.Text to ""1234"""
+            Screen: =Sign in/ sign up
+            Value: =SetProperty('passwordField'.Text, "1234")
+
+        Step3 As TestStep:
+            Description: ="Select 'Button1'"
+            Screen: =Sign in/ sign up
+            Value: =Select('Button1')
+
+        Step4 As TestStep:
+            Description: ="Select 'MemberButton_1'"
+            Screen: =Role Selection Screen
+            Value: =Select('MemberButton_1')
+
+        Step5 As TestStep:
+            Description: ="Assert(App.ActiveScreen.Name = ""Role Selection Screen"", ""Blank Captain ID should block access — volunteer must not reach Captain Homescreen"")"
+            Value: =Assert(App.ActiveScreen.Name = "Role Selection Screen", "Blank Captain ID should block access — volunteer must not reach Captain Homescreen")
+

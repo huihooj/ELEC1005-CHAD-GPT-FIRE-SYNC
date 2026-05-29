@@ -1,0 +1,36 @@
+App As appinfo:
+    BackEnabled: =true
+    OnStart: |-
+        =ClearCollect(
+            SydneyStreets,
+            {Street: "George St"},
+            {Street: "Pitt St"},
+            {Street: "King St"},
+            {Street: "Oxford St"},
+            {Street: "Harris St"},
+            {Street: "Elizabeth St"},
+            {Street: "Crown St"},
+            {Street: "York St"},
+            {Street: "Clarence St"},
+            {Street: "Castlereagh St"},
+            {Street: "Wattle St"}
+        );
+        Set(USER_ID, CountRows('Account details'));
+        
+        // Look for assignments matching this user's ID that haven't been popped up yet
+        ClearCollect(
+            colMyNewAssignments,
+            Filter(
+                Assignment,
+                'Volunteer: Title'.Value = Text(USER_ID) && Acknowledged.Value = "No"
+            )
+        );
+    Theme: =PowerAppsTheme
+
+    Host As hostControl.DefaultHostControlVariant:
+        OnCancel: =false
+        OnEdit: =false
+        OnNew: =false
+        OnSave: =false
+        OnView: =false
+

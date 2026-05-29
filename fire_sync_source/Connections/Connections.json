@@ -1,0 +1,97 @@
+{
+  "a23b1b9d-58ac-4749-aefd-0b7217c8a4e6": {
+    "appActions": [
+      "providers/PowerPlatform.Governance/Operations/Read",
+      "providers/PowerPlatform.Governance/Operations/Write"
+    ],
+    "connectionRef": {
+      "apiTier": "Standard",
+      "displayName": "SharePoint",
+      "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1809/1.0.1809.4723/sharepointonline/icon.png",
+      "id": "/providers/microsoft.powerapps/apis/shared_sharepointonline",
+      "parameterHints": {},
+      "parameterHintsV2": {}
+    },
+    "datasets": {
+      "https://unisydneyedu-my.sharepoint.com/personal/berd0458_uni_sydney_edu_au": {
+        "dataSources": {
+          "Account details": {
+            "tableName": "c0c301b6-a54c-47e4-b3ec-e2ac689c4f74"
+          },
+          "Assignment": {
+            "tableName": "b8cc5cbe-97ca-40d4-9b55-34da9b464ecf"
+          },
+          "Incident_1": {
+            "tableName": "bb4baed3-5279-4d09-a866-fed9ee575efb"
+          }
+        }
+      }
+    },
+    "dataSources": [
+      "Incident_1",
+      "Assignment",
+      "Account details"
+    ],
+    "dependencies": {},
+    "dependents": [],
+    "id": "a23b1b9d-58ac-4749-aefd-0b7217c8a4e6"
+  },
+  "b8104a64-7319-4fc9-b668-a9f01beb1536": {
+    "appActions": [],
+    "connectionRef": {
+      "apiTier": "Standard",
+      "displayName": "Logic flows",
+      "iconUri": "https://conn-afd-prod-endpoint-bmc9bqahasf3grgk.b01.azurefd.net/v1.0.1774/1.0.1774.4397/logicflows/icon.png",
+      "id": "/providers/microsoft.powerapps/apis/shared_logicflows",
+      "parameterHints": {
+        "d9faf6a1-b452-4ddd-8b4d-c776eb7771aa": {
+          "value": "shared_approvals"
+        },
+        "workflowDisplayName": {
+          "value": "PowerAppV2 -> Start and wait for an approval"
+        },
+        "workflowEntityId": {},
+        "workflowName": {
+          "value": "a073d304-2583-4cfe-96c5-638d4adc6ffb"
+        }
+      },
+      "parameterHintsV2": {
+        "shared_approvals": {
+          "value": "d9faf6a1-b452-4ddd-8b4d-c776eb7771aa"
+        },
+        "workflowDisplayName": {
+          "value": "PowerAppV2 -> Start and wait for an approval"
+        },
+        "workflowEntityId": {},
+        "workflowName": {
+          "value": "a073d304-2583-4cfe-96c5-638d4adc6ffb"
+        }
+      }
+    },
+    "datasets": {},
+    "dataSources": [
+      "PowerAppV2->Startandwaitforanapproval"
+    ],
+    "dependencies": {
+      "shared_approvals": "d9faf6a1-b452-4ddd-8b4d-c776eb7771aa"
+    },
+    "dependents": [],
+    "id": "b8104a64-7319-4fc9-b668-a9f01beb1536"
+  },
+  "d9faf6a1-b452-4ddd-8b4d-c776eb7771aa": {
+    "appActions": [],
+    "connectionRef": {
+      "apiTier": "Standard",
+      "displayName": "Standard approvals",
+      "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1808/1.0.1808.4706/approvals/icon.png",
+      "id": "/providers/microsoft.powerapps/apis/shared_approvals"
+    },
+    "datasets": {},
+    "dataSources": [],
+    "dependencies": {},
+    "dependents": [
+      "b8104a64-7319-4fc9-b668-a9f01beb1536"
+    ],
+    "id": "d9faf6a1-b452-4ddd-8b4d-c776eb7771aa"
+  }
+}

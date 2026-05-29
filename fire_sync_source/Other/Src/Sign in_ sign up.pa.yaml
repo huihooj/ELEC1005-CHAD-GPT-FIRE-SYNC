@@ -1,0 +1,650 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  Sign in/ sign up:
+    Properties:
+      Fill: =RGBA(245, 245, 245, 1)
+      LoadingSpinnerColor: =RGBA(164, 38, 44, 1)
+      OnVisible: =Set(varAuthMode, "signin")
+    Children:
+      - logo:
+          Control: GroupContainer@1.5.0
+          Variant: ManualLayout
+          Properties:
+            BorderColor: =RGBA(244, 242, 242, 1)
+            DropShadow: =DropShadow.None
+            Height: =100
+            Width: =Min(320, Parent.Width * 0.8)
+            X: =160
+            Y: =160
+          Children:
+            - Button2:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderStyle: =BorderStyle.None
+                  BorderThickness: =0
+                  Color: =RGBA(255, 255, 255, 1)
+                  DisabledBorderColor: =RGBA(166, 166, 166, 1)
+                  DisplayMode: =DisplayMode.View
+                  Fill: =RGBA(164, 38, 44, 1)
+                  Font: =Font.'Lato Black'
+                  FontWeight: =FontWeight.Bold
+                  Height: =100
+                  HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+                  HoverColor: =RGBA(255, 255, 255, 1)
+                  HoverFill: =ColorFade(RGBA(164, 38, 44, 1), -20%)
+                  PressedBorderColor: =Self.Fill
+                  PressedColor: =Self.Fill
+                  PressedFill: =Self.Color
+                  RadiusBottomLeft: =400
+                  RadiusBottomRight: =400
+                  RadiusTopLeft: =400
+                  RadiusTopRight: =400
+                  Size: =35
+                  Text: ="FireSync"
+                  Width: =320
+      - conSignIn:
+          Control: GroupContainer@1.5.0
+          Variant: ManualLayout
+          Properties:
+            DropShadow: =DropShadow.Semilight
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =558
+            PaddingBottom: =28
+            PaddingLeft: =32
+            PaddingRight: =32
+            PaddingTop: =28
+            RadiusBottomLeft: =24
+            RadiusBottomRight: =24
+            RadiusTopLeft: =24
+            RadiusTopRight: =24
+            Visible: =varAuthMode = "signin"
+            X: =70
+            Y: =310
+          Children:
+            - TabSwitch:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(236, 234, 234, 1)
+                  Height: =60
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                  PaddingBottom: =8
+                  PaddingLeft: =8
+                  PaddingRight: =8
+                  PaddingTop: =8
+                  RadiusBottomLeft: =999
+                  RadiusBottomRight: =999
+                  RadiusTopLeft: =999
+                  RadiusTopRight: =999
+                  Width: =450
+                  X: =25
+                  Y: =40
+                Children:
+                  - SignInButton:
+                      Control: Classic/Button@2.2.0
+                      Properties:
+                        BorderColor: =ColorFade(Self.Fill, -15%)
+                        BorderThickness: =0
+                        Color: =RGBA(0, 0, 0, 1)
+                        DisabledBorderColor: =RGBA(166, 166, 166, 1)
+                        Fill: |-
+                          =If(
+                              varAuthMode = "signin",
+                              ColorValue("#FFFFFF"),
+                              RGBA(0,0,0,0)
+                          )
+                        FocusedBorderThickness: =0
+                        Font: =Font.Arial
+                        FontWeight: =FontWeight.Bold
+                        Height: =50
+                        HoverBorderColor: =
+                        HoverColor: =
+                        HoverFill: =
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        OnSelect: =Set(varAuthMode, "signin")
+                        PressedBorderColor: =
+                        PressedColor: =
+                        PressedFill: =
+                        RadiusBottomLeft: =999
+                        RadiusBottomRight: =999
+                        RadiusTopLeft: =999
+                        RadiusTopRight: =999
+                        Size: =21
+                        Text: ="Sign in"
+                        Width: =215
+                  - SignupButton:
+                      Control: Classic/Button@2.2.0
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Center
+                        BorderColor: =ColorFade(Self.Fill, -15%)
+                        Color: =RGBA(0, 0, 0, 1)
+                        DisabledBorderColor: =RGBA(166, 166, 166, 1)
+                        Fill: |-
+                          =If(
+                              varAuthMode = "signup",
+                              ColorValue("#FFFFFF"),
+                              RGBA(0,0,0,0)
+                          )
+                        FocusedBorderThickness: =0
+                        Font: =Font.Arial
+                        Height: =50
+                        HoverBorderColor: =
+                        HoverColor: =
+                        HoverFill: =
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        OnSelect: =Set(varAuthMode, "signup")
+                        PressedBorderColor: =Self.Fill
+                        PressedColor: =
+                        PressedFill: =
+                        RadiusBottomLeft: =999
+                        RadiusBottomRight: =999
+                        RadiusTopLeft: =999
+                        RadiusTopRight: =999
+                        Size: =21
+                        Text: ="Sign up"
+                        Width: =215
+            - Form:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  Height: =417
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutGap: =16
+                  PaddingBottom: =8
+                  PaddingLeft: =8
+                  PaddingRight: =8
+                  PaddingTop: =8
+                  Y: =129
+                Children:
+                  - txtLabel1:
+                      Control: Label@2.5.1
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Center
+                        BorderColor: =RGBA(89, 0, 0, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =40
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        PaddingBottom: =0
+                        PaddingTop: =0
+                        Size: =18
+                        Text: ="Username / email"
+                        VerticalAlign: =VerticalAlign.Bottom
+                        Width: =Parent.Width - 40
+                  - usernameField:
+                      Control: Classic/TextInput@2.3.2
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Center
+                        BorderColor: =RGBA(89, 0, 0, 1)
+                        BorderThickness: =0
+                        Default: =
+                        Fill: =RGBA(244, 244, 244, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Lighter
+                        Height: =60
+                        HintText: ="Enter your username or email"
+                        HoverBorderColor: =RGBA(89, 0, 0, 1)
+                        HoverFill: |+
+                          =Self.Fill
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        PaddingTop: =0
+                        PressedFill: |+
+                          =Self.Fill
+                        RadiusBottomLeft: =14
+                        RadiusBottomRight: =14
+                        RadiusTopLeft: =14
+                        RadiusTopRight: =14
+                        Width: =Parent.Width - 40
+                  - txtLabel2:
+                      Control: Label@2.5.1
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Center
+                        BorderColor: =RGBA(89, 0, 0, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =40
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        Size: =18
+                        Text: ="Password"
+                        VerticalAlign: =VerticalAlign.Bottom
+                        Width: =Parent.Width - 40
+                  - passwordField:
+                      Control: Classic/TextInput@2.3.2
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Center
+                        BorderColor: =RGBA(89, 0, 0, 1)
+                        BorderThickness: =0
+                        Default: =
+                        Fill: =RGBA(244, 244, 244, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =60
+                        HintText: ="••••••••••"
+                        HoverBorderColor: =
+                        HoverColor: =
+                        HoverFill: =
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        Mode: =TextMode.Password
+                        PaddingTop: =0
+                        RadiusBottomLeft: =14
+                        RadiusBottomRight: =14
+                        RadiusTopLeft: =14
+                        RadiusTopRight: =14
+                        Width: =Parent.Width - 40
+                  - Label5:
+                      Control: Label@2.5.1
+                      Properties:
+                        AlignInContainer: =AlignInContainer.End
+                        BorderColor: =RGBA(89, 0, 0, 1)
+                        Color: =RGBA(139, 0, 0, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =40
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        Size: =14
+                        Text: ="Forgot password?"
+                        VerticalAlign: =VerticalAlign.Top
+                        Width: =170
+                  - Button1:
+                      Control: Classic/Button@2.2.0
+                      Properties:
+                        BorderColor: =ColorFade(Self.Fill, -15%)
+                        BorderThickness: =0
+                        Color: =RGBA(255, 255, 255, 1)
+                        DisabledBorderColor: =RGBA(166, 166, 166, 1)
+                        Fill: =RGBA(139, 0, 0, 1)
+                        Font: =Font.'Open Sans'
+                        HoverBorderColor: =
+                        HoverColor: =
+                        HoverFill: =
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        OnSelect: |+
+                          =If(
+                              IsBlank(usernameField.Text) || IsBlank(passwordField.Text),
+                              Notify("Please enter your username and password", NotificationType.Error),
+
+                              If(
+                                  !IsBlank(
+                                      LookUp(
+                                          'Account details',
+                                          (FullName = usernameField.Text Or Email = usernameField.Text)
+                                          && Password = passwordField.Text
+                                      )
+                                  ),
+                                  Navigate('Role Selection Screen', ScreenTransition.Fade),
+                                  Notify("Invalid username or password", NotificationType.Error)
+                              )
+                          )
+                          +
+                          Set(
+                              LoggedInUser,
+                              LookUp(
+                                  'Account details',
+                                  (FullName = usernameField.Text Or Email = usernameField.Text)
+                                  && Password = passwordField.Text
+                              )
+                          );
+
+                          Set(
+                              varAvailability,
+                              LoggedInUser.Availability.Value
+                          );
+
+
+                        PressedBorderColor: =
+                        PressedColor: =
+                        PressedFill: =
+                        RadiusBottomLeft: =999
+                        RadiusBottomRight: =999
+                        RadiusTopLeft: =999
+                        RadiusTopRight: =999
+                        Text: ="Sign in"
+                        Width: =Parent.Width - 80
+      - conSignUp:
+          Control: GroupContainer@1.5.0
+          Variant: ManualLayout
+          Properties:
+            DropShadow: =DropShadow.Semilight
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =798
+            PaddingBottom: =28
+            PaddingLeft: =32
+            PaddingRight: =32
+            PaddingTop: =28
+            RadiusBottomLeft: =24
+            RadiusBottomRight: =24
+            RadiusTopLeft: =24
+            RadiusTopRight: =24
+            Visible: =varAuthMode = "signup"
+            X: =70
+            Y: =310
+          Children:
+            - TabSwitch_1:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(236, 234, 234, 1)
+                  Height: =60
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                  PaddingBottom: =8
+                  PaddingLeft: =8
+                  PaddingRight: =8
+                  PaddingTop: =8
+                  RadiusBottomLeft: =999
+                  RadiusBottomRight: =999
+                  RadiusTopLeft: =999
+                  RadiusTopRight: =999
+                  Width: =450
+                  X: =25
+                  Y: =40
+                Children:
+                  - SignInButton_1:
+                      Control: Classic/Button@2.2.0
+                      Properties:
+                        BorderColor: =ColorFade(Self.Fill, -15%)
+                        BorderThickness: =0
+                        Color: =RGBA(0, 0, 0, 1)
+                        DisabledBorderColor: =RGBA(166, 166, 166, 1)
+                        Fill: |-
+                          =If(
+                              varAuthMode = "signin",
+                              ColorValue("#FFFFFF"),
+                              RGBA(0,0,0,0)
+                          )
+                        FocusedBorderThickness: =0
+                        Font: =Font.Arial
+                        FontWeight: =FontWeight.Bold
+                        Height: =50
+                        HoverBorderColor: =
+                        HoverColor: =
+                        HoverFill: =
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        OnSelect: =Set(varAuthMode, "signin")
+                        PressedBorderColor: =
+                        PressedColor: =
+                        PressedFill: =
+                        RadiusBottomLeft: =999
+                        RadiusBottomRight: =999
+                        RadiusTopLeft: =999
+                        RadiusTopRight: =999
+                        Size: =21
+                        Text: ="Sign in"
+                        Width: =215
+                  - SignupButton_1:
+                      Control: Classic/Button@2.2.0
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Center
+                        BorderColor: =ColorFade(Self.Fill, -15%)
+                        Color: =RGBA(0, 0, 0, 1)
+                        DisabledBorderColor: =RGBA(166, 166, 166, 1)
+                        Fill: |-
+                          =If(
+                              varAuthMode = "signup",
+                              ColorValue("#FFFFFF"),
+                              RGBA(0,0,0,0)
+                          )
+                        FocusedBorderThickness: =0
+                        Font: =Font.Arial
+                        Height: =50
+                        HoverBorderColor: =
+                        HoverColor: =
+                        HoverFill: =
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        OnSelect: =Set(varAuthMode, "signup")
+                        PressedBorderColor: =Self.Fill
+                        PressedColor: =
+                        PressedFill: =
+                        RadiusBottomLeft: =999
+                        RadiusBottomRight: =999
+                        RadiusTopLeft: =999
+                        RadiusTopRight: =999
+                        Size: =21
+                        Text: ="Sign up"
+                        Width: =215
+            - Form_1:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  Height: =671
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutGap: =16
+                  PaddingBottom: =8
+                  PaddingLeft: =8
+                  PaddingRight: =8
+                  PaddingTop: =8
+                  Y: =129
+                Children:
+                  - txtLabel1_1:
+                      Control: Label@2.5.1
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Center
+                        BorderColor: =RGBA(89, 0, 0, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =40
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        PaddingBottom: =0
+                        PaddingTop: =0
+                        Size: =18
+                        Text: ="Username"
+                        VerticalAlign: =VerticalAlign.Bottom
+                        Width: =Parent.Width - 40
+                  - txtUserName:
+                      Control: Classic/TextInput@2.3.2
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Center
+                        BorderColor: =RGBA(89, 0, 0, 1)
+                        BorderThickness: =0
+                        Default: =
+                        Fill: =RGBA(244, 244, 244, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Lighter
+                        Height: =60
+                        HintText: ="Enter your username"
+                        HoverBorderColor: =RGBA(89, 0, 0, 1)
+                        HoverFill: |
+                          =Self.Fill
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        PaddingTop: =0
+                        PressedFill: |
+                          =Self.Fill
+                        RadiusBottomLeft: =14
+                        RadiusBottomRight: =14
+                        RadiusTopLeft: =14
+                        RadiusTopRight: =14
+                        Width: =Parent.Width - 40
+                  - txtLabel2_1:
+                      Control: Label@2.5.1
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Center
+                        BorderColor: =RGBA(89, 0, 0, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =40
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        Size: =18
+                        Text: ="Email"
+                        VerticalAlign: =VerticalAlign.Bottom
+                        Width: =Parent.Width - 40
+                  - txtEmail:
+                      Control: Classic/TextInput@2.3.2
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Center
+                        BorderColor: =RGBA(89, 0, 0, 1)
+                        BorderThickness: =0
+                        Default: =
+                        Fill: =RGBA(244, 244, 244, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Lighter
+                        Height: =60
+                        HintText: ="Enter your email"
+                        HoverBorderColor: =RGBA(89, 0, 0, 1)
+                        HoverFill: |
+                          =Self.Fill
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        PaddingTop: =0
+                        PressedFill: |
+                          =Self.Fill
+                        RadiusBottomLeft: =14
+                        RadiusBottomRight: =14
+                        RadiusTopLeft: =14
+                        RadiusTopRight: =14
+                        Width: =Parent.Width - 40
+                  - txtLabel1_2:
+                      Control: Label@2.5.1
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Center
+                        BorderColor: =RGBA(89, 0, 0, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =40
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        PaddingBottom: =0
+                        PaddingTop: =0
+                        Size: =18
+                        Text: ="Password"
+                        VerticalAlign: =VerticalAlign.Bottom
+                        Width: =Parent.Width - 40
+                  - txtPassword:
+                      Control: Classic/TextInput@2.3.2
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Center
+                        BorderColor: =RGBA(89, 0, 0, 1)
+                        BorderThickness: =0
+                        Default: =
+                        Fill: =RGBA(244, 244, 244, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =60
+                        HintText: ="••••••••••"
+                        HoverBorderColor: =
+                        HoverColor: =
+                        HoverFill: =
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        Mode: =TextMode.Password
+                        PaddingTop: =0
+                        RadiusBottomLeft: =14
+                        RadiusBottomRight: =14
+                        RadiusTopLeft: =14
+                        RadiusTopRight: =14
+                        Width: =Parent.Width - 40
+                  - txtLabel1_3:
+                      Control: Label@2.5.1
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Center
+                        BorderColor: =RGBA(89, 0, 0, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =40
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        PaddingBottom: =0
+                        PaddingTop: =0
+                        Size: =18
+                        Text: ="Confirm password"
+                        VerticalAlign: =VerticalAlign.Bottom
+                        Width: =Parent.Width - 40
+                  - txtConfirmPassword:
+                      Control: Classic/TextInput@2.3.2
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Center
+                        BorderColor: =RGBA(89, 0, 0, 1)
+                        BorderThickness: =0
+                        Default: =
+                        Fill: =RGBA(244, 244, 244, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =60
+                        HintText: ="••••••••••"
+                        HoverBorderColor: =
+                        HoverColor: =
+                        HoverFill: =
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        Mode: =TextMode.Password
+                        PaddingTop: =0
+                        RadiusBottomLeft: =14
+                        RadiusBottomRight: =14
+                        RadiusTopLeft: =14
+                        RadiusTopRight: =14
+                        Width: =Parent.Width - 40
+                  - label for space (dont delete):
+                      Control: Label@2.5.1
+                      Properties:
+                        AlignInContainer: =AlignInContainer.End
+                        BorderColor: =RGBA(89, 0, 0, 1)
+                        Color: =RGBA(139, 0, 0, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =10
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        Size: =14
+                        Text: =
+                        VerticalAlign: =VerticalAlign.Top
+                        Width: =170
+                  - SignUpButton:
+                      Control: Classic/Button@2.2.0
+                      Properties:
+                        BorderColor: =ColorFade(Self.Fill, -15%)
+                        BorderThickness: =0
+                        Color: =RGBA(255, 255, 255, 1)
+                        DisabledBorderColor: =RGBA(166, 166, 166, 1)
+                        Fill: =RGBA(139, 0, 0, 1)
+                        Font: =Font.'Open Sans'
+                        HoverBorderColor: =
+                        HoverColor: =
+                        HoverFill: =
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        OnSelect: |
+                          =If(
+                              txtPassword.Text = txtConfirmPassword.Text,
+                              Patch(
+                                  'Account details',
+                                  Defaults('Account details'),
+                                  {   Title: USER_ID+1,
+                                      FullName: txtUserName.Text,
+                                      Email: txtEmail.Text,
+                                      Password: txtPassword.Text
+                                  }
+                              );
+                              Notify("Account created successfully", NotificationType.Success),
+                              Notify("Passwords do not match", NotificationType.Error)
+                          );
+                        PressedBorderColor: =
+                        PressedColor: =
+                        PressedFill: =
+                        RadiusBottomLeft: =999
+                        RadiusBottomRight: =999
+                        RadiusTopLeft: =999
+                        RadiusTopRight: =999
+                        Text: ="Sign up"
+                        Width: =Parent.Width - 80

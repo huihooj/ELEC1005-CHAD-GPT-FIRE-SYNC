@@ -1,0 +1,401 @@
+"'1c3abaa0-329f-4bdf-a923-cb51ed6d354d' As TestSuite":
+    Description: =""
+    DisplayName: ="Suite (Use case 1)"
+
+    "'7d907837-c18c-483c-a46a-64f51c71d43a' As TestCase":
+        Description: =""
+        DisplayName: ="Sign In(wrong password)"
+
+        Step1 As TestStep:
+            Description: ="Navigate"
+            Value: =Navigate('Sign in/ sign up')
+
+        Step2 As TestStep:
+            Description: ="Assert default is sign-in"
+            Value: =Assert(varAuthMode = "signin", "Default auth mode should be signin")
+
+        Step3 As TestStep:
+            Description: ="Set 'usernameField'.Text to ""Benjamin Foster"""
+            Screen: =Sign in/ sign up
+            Value: =SetProperty('usernameField'.Text, "Benjamin Foster")
+
+        Step4 As TestStep:
+            Description: ="Set 'passwordField'.Text to ""wrongpassword"""
+            Screen: =Sign in/ sign up
+            Value: =SetProperty('passwordField'.Text, "wrongpassword")
+
+        Step5 As TestStep:
+            Description: ="Select 'Button1'"
+            Screen: =Sign in/ sign up
+            Value: =Select('Button1')
+
+        Step6 As TestStep:
+            Description: ="Assert still on auth screen"
+            Value: =Assert(varAuthMode = "signin", "Should remain on sign-in screen with invalid credentials")
+
+        Step7 As TestStep:
+            Description: ="Set 'passwordField'.Text to ""1234"""
+            Screen: =Sign in/ sign up
+            Value: =SetProperty('passwordField'.Text, "1234")
+
+        Step8 As TestStep:
+            Description: ="Select 'Button1'"
+            Screen: =Sign in/ sign up
+            Value: =Select('Button1')
+
+        Step9 As TestStep:
+            Description: ="Select 'MemberButton'"
+            Screen: =Role Selection Screen
+            Value: =Select('MemberButton')
+
+        Step10 As TestStep:
+            Description: ="Go back to sigin/signup"
+            Value: =Select('ChangeButton_3')
+
+        Step11 As TestStep:
+            Description: ="Assert sign-in restored"
+            Value: =Assert(varAuthMode = "signin", "Mode should return to signin")
+
+    "'4c3c6fc4-7433-455e-b8e5-c5c86c007760' As TestCase":
+        Description: =""
+        DisplayName: ="Signup(Not matchin password)"
+
+        Step1 As TestStep:
+            Description: ="Select 'usernameField'"
+            Screen: =Sign in/ sign up
+            Value: =Select('usernameField')
+
+        Step2 As TestStep:
+            Description: ="Select 'SignupButton'"
+            Screen: =Sign in/ sign up
+            Value: =Select('SignupButton')
+
+        Step3 As TestStep:
+            Description: ="Set 'txtUserName'.Text to ""Choi Jisu"""
+            Screen: =Sign in/ sign up
+            Value: =SetProperty('txtUserName'.Text, "Choi Jisu")
+
+        Step4 As TestStep:
+            Description: ="Set 'txtEmail'.Text to ""jisu@gmail.com"""
+            Screen: =Sign in/ sign up
+            Value: =SetProperty('txtEmail'.Text, "jisu@gmail.com")
+
+        Step5 As TestStep:
+            Description: ="Set 'txtPassword'.Text to ""iamlia"""
+            Screen: =Sign in/ sign up
+            Value: =SetProperty('txtPassword'.Text, "iamlia")
+
+        Step6 As TestStep:
+            Description: ="Set 'txtConfirmPassword'.Text to ""notsame"""
+            Screen: =Sign in/ sign up
+            Value: =SetProperty('txtConfirmPassword'.Text, "notsame")
+
+        Step7 As TestStep:
+            Description: ="Select 'SignUpButton'"
+            Screen: =Sign in/ sign up
+            Value: =Select('SignUpButton')
+
+        Step8 As TestStep:
+            Description: ="Assert not navigated"
+            Value: =Assert(varAuthMode = "signup", "Mismatched passwords should keep user on signup screen")
+
+        Step9 As TestStep:
+            Description: ="Set 'txtConfirmPassword'.Text to ""iamlia"""
+            Screen: =Sign in/ sign up
+            Value: =SetProperty('txtConfirmPassword'.Text, "iamlia")
+
+        Step10 As TestStep:
+            Description: ="Select 'SignUpButton'"
+            Screen: =Sign in/ sign up
+            Value: =Select('SignUpButton')
+
+        Step12 As TestStep:
+            Description: ="Select 'SignInButton_1'"
+            Screen: =Sign in/ sign up
+            Value: =Select('SignInButton_1')
+
+        Step13 As TestStep:
+            Description: ="Set 'usernameField'.Text to ""Choi Jisu"""
+            Screen: =Sign in/ sign up
+            Value: =SetProperty('usernameField'.Text, "Choi Jisu")
+
+        Step14 As TestStep:
+            Description: ="Set 'passwordField'.Text to ""iamlia"""
+            Screen: =Sign in/ sign up
+            Value: =SetProperty('passwordField'.Text, "iamlia")
+
+        Step15 As TestStep:
+            Description: ="Select 'Button1'"
+            Screen: =Sign in/ sign up
+            Value: =Select('Button1')
+
+        Step16 As TestStep:
+            Description: ="Select 'MemberButton'"
+            Screen: =Role Selection Screen
+            Value: =Select('MemberButton')
+
+        Step17 As TestStep:
+            Description: ="Select 'ChangeButton_3'"
+            Screen: =Volunteer Homepage
+            Value: =Select('ChangeButton_3')
+
+        Step18 As TestStep:
+            Description: ="Confirms sign out"
+            Value: =Assert(App.ActiveScreen.Name = "Sign in/ sign up", "ChangeButton_3 should sign out to sign-in screen")
+
+        Step11 As TestStep:
+            Description: ="Set 'usernameField'.Text to """""
+            Screen: =Sign in/ sign up
+            Value: =SetProperty('usernameField'.Text, "")
+
+        Step19 As TestStep:
+            Description: ="Set 'passwordField'.Text to """""
+            Screen: =Sign in/ sign up
+            Value: =SetProperty('passwordField'.Text, "")
+
+    "'a5ac96ca-06ac-482c-9a0a-8144449fcc33' As TestCase":
+        Description: =""
+        DisplayName: ="Logging Incident"
+
+        Step3 As TestStep:
+            Description: ="Set 'usernameField'.Text to ""Benjamin Foster"""
+            Screen: =Sign in/ sign up
+            Value: =SetProperty('usernameField'.Text, "Benjamin Foster")
+
+        Step4 As TestStep:
+            Description: ="Set 'passwordField'.Text to ""1234"""
+            Screen: =Sign in/ sign up
+            Value: =SetProperty('passwordField'.Text, "1234")
+
+        Step5 As TestStep:
+            Description: ="Select 'Button1'"
+            Screen: =Sign in/ sign up
+            Value: =Select('Button1')
+
+        Step6 As TestStep:
+            Description: ="Confirms login worked"
+            Value: =Assert(App.ActiveScreen.Name = "Role Selection Screen", "Sign in should navigate to Role Selection")
+
+        Step7 As TestStep:
+            Description: ="Select 'MemberButton'"
+            Screen: =Role Selection Screen
+            Value: =Select('MemberButton')
+
+        Step8 As TestStep:
+            Description: ="Select 'add_icon'"
+            Screen: =Volunteer Homepage
+            Value: =Select('add_icon')
+
+        Step9 As TestStep:
+            Description: ="Confirms navigation"
+            Value: =Assert(App.ActiveScreen.Name = "New Incident Report", "add_icon should open New Incident Report")
+
+        Step10 As TestStep:
+            Description: |-
+                ="Set 'DataCardValue3'.SelectedItems to Table({'@odata.type':""#Microsoft.Azure.Connectors.SharePoint.SPListExpandedReference"",'Id':1,'Value':""Commercial""})"
+            Screen: =New Incident Report
+            Value: |-
+                =SetProperty('DataCardValue3'.SelectedItems, Table({'@odata.type':"#Microsoft.Azure.Connectors.SharePoint.SPListExpandedReference",'Id':1,'Value':"Commercial"}))
+
+        Step11 As TestStep:
+            Description: ="Select 'DataCardValue3'"
+            Screen: =New Incident Report
+            Value: =Select('DataCardValue3')
+
+        Step12 As TestStep:
+            Description: |-
+                ="Set 'DataCardValue4'.SelectedItems to Table({'@odata.type':""#Microsoft.Azure.Connectors.SharePoint.SPListExpandedReference"",'Id':1,'Value':""Steel""})"
+            Screen: =New Incident Report
+            Value: |-
+                =SetProperty('DataCardValue4'.SelectedItems, Table({'@odata.type':"#Microsoft.Azure.Connectors.SharePoint.SPListExpandedReference",'Id':1,'Value':"Steel"}))
+
+        Step1 As TestStep:
+            Description: ="Select 'DataCardValue4'"
+            Screen: =New Incident Report
+            Value: =Select('DataCardValue4')
+
+        Step2 As TestStep:
+            Description: |-
+                ="Set 'DataCardValue5'.SelectedItems to Table({'@odata.type':""#Microsoft.Azure.Connectors.SharePoint.SPListExpandedReference"",'Id':1,'Value':""Class B""})"
+            Screen: =New Incident Report
+            Value: |-
+                =SetProperty('DataCardValue5'.SelectedItems, Table({'@odata.type':"#Microsoft.Azure.Connectors.SharePoint.SPListExpandedReference",'Id':1,'Value':"Class B"}))
+
+        Step13 As TestStep:
+            Description: ="Select 'DataCardValue5'"
+            Screen: =New Incident Report
+            Value: =Select('DataCardValue5')
+
+        Step14 As TestStep:
+            Description: ="Select 'Confirm Button'"
+            Screen: =New Incident Report
+            Value: =Select('Confirm Button')
+
+        Step15 As TestStep:
+            Description: ="Confirms form submitted"
+            Value: =Assert(App.ActiveScreen.Name = "Volunteer Homepage", "Submit should navigate back to homepage")
+
+        Step16 As TestStep:
+            Description: ="Go back to sigin/signup"
+            Value: =Select('ChangeButton_3')
+
+    "'01a518d1-a5f1-4077-aa48-5873342484ea' As TestCase":
+        Description: ="Accepting an incident. (wont work if the incident is already accepted, tried to alter the list in the ontestcase start but not working )"
+        DisplayName: ="Accept Incident"
+
+        Step1 As TestStep:
+            Description: ="Set 'usernameField'.Text to ""Benjamin Foster"""
+            Screen: =Sign in/ sign up
+            Value: =SetProperty('usernameField'.Text, "Benjamin Foster")
+
+        Step2 As TestStep:
+            Description: ="Set 'passwordField'.Text to ""1234"""
+            Screen: =Sign in/ sign up
+            Value: =SetProperty('passwordField'.Text, "1234")
+
+        Step3 As TestStep:
+            Description: ="Select 'Button1'"
+            Screen: =Sign in/ sign up
+            Value: =Select('Button1')
+
+        Step4 As TestStep:
+            Description: ="Select 'MemberButton'"
+            Screen: =Role Selection Screen
+            Value: =Select('MemberButton')
+
+        Step5 As TestStep:
+            Description: ="Assert login"
+            Value: =Assert(App.ActiveScreen.Name = "Volunteer Homepage", "Login should reach Volunteer Homepage")
+
+        Step6 As TestStep:
+            Description: ="Select 'RespondButton' in row 1 in 'Incidents gallery'"
+            Screen: =Volunteer Homepage
+            Value: =Select('Incidents gallery', 1, 'RespondButton')
+
+        Step7 As TestStep:
+            Description: ="Select 'Accept'"
+            Screen: =Volunteer Homepage
+            Value: =Select('Accept')
+
+        Step8 As TestStep:
+            Description: ="Assert accept"
+            Screen: =Incident_info
+            Value: |-
+                =Assert(
+                    'Incidents gallery'.Selected.Status.Value = "Accepted", 
+                    "Accepted should set assignment status to Accepted"
+                )
+
+        Step9 As TestStep:
+            Description: ="Select 'BackICon_2'"
+            Screen: =Incident_info
+            Value: =Select('BackICon_2')
+
+        Step10 As TestStep:
+            Description: ="Select 'RespondButton' to view details "
+            Screen: =Volunteer Homepage
+            Value: =Select('Incidents gallery', 1, 'RespondButton')
+
+        Step11 As TestStep:
+            Description: ="Select 'BackICon_2'"
+            Screen: =Incident_info
+            Value: =Select('BackICon_2')
+
+    "'af8dfffa-5835-4616-bcc2-3b0b45ff8d74' As TestCase":
+        Description: ="Deciling an incident. (wont work if the incident is already accepted, tried to alter the list in the ontestcase start but not working )"
+        DisplayName: ="Decline Incident"
+
+        Step1 As TestStep:
+            Description: ="Set 'usernameField'.Text to ""Benjamin Foster"""
+            Screen: =Sign in/ sign up
+            Value: =SetProperty('usernameField'.Text, "Benjamin Foster")
+
+        Step2 As TestStep:
+            Description: ="Set 'passwordField'.Text to ""1234"""
+            Screen: =Sign in/ sign up
+            Value: =SetProperty('passwordField'.Text, "1234")
+
+        Step3 As TestStep:
+            Description: ="Select 'Button1'"
+            Screen: =Sign in/ sign up
+            Value: =Select('Button1')
+
+        Step4 As TestStep:
+            Description: ="Select 'MemberButton'"
+            Screen: =Role Selection Screen
+            Value: =Select('MemberButton')
+
+        Step5 As TestStep:
+            Description: ="Assert navigation"
+            Value: =Assert(App.ActiveScreen.Name = "Volunteer Homepage", "Login should reach Volunteer Homepage")
+
+        Step6 As TestStep:
+            Description: ="Select 'RespondButton' in row 1 in 'Incidents gallery'"
+            Screen: =Volunteer Homepage
+            Value: |-
+                =Select('Incidents gallery', 1, 'RespondButton');
+                Set(Incident, 'Incidents gallery'.Selected);
+
+        Step7 As TestStep:
+            Description: ="Select 'Decline'"
+            Screen: =Volunteer Homepage
+            Value: |
+                =
+                Select('Decline')
+
+    "'5f001d53-8909-40d1-a77c-23bfe107b043' As TestCase":
+        Description: =""
+        DisplayName: ="Change availability"
+
+        Step1 As TestStep:
+            Description: ="Set 'usernameField'.Text to ""Benjamin Foster"""
+            Screen: =Sign in/ sign up
+            Value: =SetProperty('usernameField'.Text, "Benjamin Foster")
+
+        Step2 As TestStep:
+            Description: ="Set 'passwordField'.Text to ""1234"""
+            Screen: =Sign in/ sign up
+            Value: =SetProperty('passwordField'.Text, "1234")
+
+        Step3 As TestStep:
+            Description: ="Select 'Button1'"
+            Screen: =Sign in/ sign up
+            Value: =Select('Button1')
+
+        Step4 As TestStep:
+            Description: ="Select 'MemberButton'"
+            Screen: =Role Selection Screen
+            Value: =Select('MemberButton')
+
+        Step5 As TestStep:
+            Description: ="Select 'ChangeButton'"
+            Screen: =Volunteer Homepage
+            Value: =Select('ChangeButton')
+
+        Step6 As TestStep:
+            Description: ="Select 'UnavailableButton'"
+            Screen: =Volunteer Homepage
+            Value: =Select('UnavailableButton')
+
+        Step7 As TestStep:
+            Description: ="Assert change"
+            Value: =Assert(varAvailability = "Unavailable", "Unavailable button should set varAvailability to Unavailable")
+
+        Step8 As TestStep:
+            Description: ="Select 'ChangeButton'"
+            Screen: =Volunteer Homepage
+            Value: =Select('ChangeButton')
+
+        Step9 As TestStep:
+            Description: ="Select 'AvailableButton'"
+            Screen: =Volunteer Homepage
+            Value: =Select('AvailableButton')
+
+        Step10 As TestStep:
+            Description: ="Assert change"
+            Value: =Assert(varAvailability = "Available", "Available button should set varAvailability to Available")
+
+        Step11 As TestStep:
+            Description: ="Go back to sigin/signup"
+            Value: =Select('ChangeButton_3')
+

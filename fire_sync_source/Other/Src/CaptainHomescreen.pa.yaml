@@ -1,0 +1,665 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  CaptainHomescreen:
+    Properties:
+      Fill: =RGBA(245, 245, 245, 1)
+      LoadingSpinnerColor: =RGBA(164, 38, 44, 1)
+      OnHidden: =Set(varRunTimer, false)
+      OnVisible: =Set(varRunTimer, true)
+    Children:
+      - Top Logo_2:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            DropShadow: =DropShadow.Semilight
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =91
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Horizontal
+            PaddingBottom: =8
+            PaddingLeft: =8
+            PaddingRight: =8
+            PaddingTop: =8
+            Width: =640
+          Children:
+            - btnFireSync:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  BorderColor: =ColorFade(Self.Fill, -15%)
+                  BorderThickness: =0
+                  Color: =RGBA(139, 0, 0, 1)
+                  DisabledBorderColor: =RGBA(166, 166, 166, 1)
+                  Fill: =RGBA(255, 255, 255, 1)
+                  Font: =Font.'Lato Black'
+                  FontWeight: =FontWeight.Bold
+                  HoverBorderColor: =
+                  HoverColor: =
+                  HoverFill: =
+                  OnSelect: =Navigate('Sign in/ sign up', ScreenTransition.Fade)
+                  PressedBorderColor: =
+                  PressedColor: =
+                  PressedFill: =
+                  Size: =37
+                  Text: ="FireSync"
+                  Width: =250
+                  X: =40
+                  Y: =40
+            - member_logo_2:
+                Control: GroupContainer@1.5.0
+                Variant: ManualLayout
+                Properties:
+                  AlignInContainer: =AlignInContainer.SetByContainer
+                  BorderColor: =RGBA(244, 242, 242, 1)
+                  DropShadow: =DropShadow.None
+                  FillPortions: =0
+                  Height: =50
+                  Width: =320
+                  X: =160
+                  Y: =220
+                Children:
+                  - btnCaptainRole:
+                      Control: Classic/Button@2.2.0
+                      Properties:
+                        BorderColor: =ColorFade(Self.Fill, -15%)
+                        Color: =RGBA(164, 38, 44, 1)
+                        DisabledBorderColor: =RGBA(166, 166, 166, 1)
+                        DisplayMode: =DisplayMode.View
+                        Fill: =RGBA(255, 184, 174, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =38
+                        HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+                        HoverColor: =RGBA(255, 255, 255, 1)
+                        HoverFill: =ColorFade(RGBA(164, 38, 44, 1), -20%)
+                        PressedBorderColor: =Self.Fill
+                        PressedColor: =Self.Fill
+                        PressedFill: =Self.Color
+                        Size: =20
+                        Text: ="CAPTAIN"
+                        Width: =147
+                        X: =173
+                        Y: =6
+      - Roster Summary:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =245
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Vertical
+            PaddingBottom: =8
+            PaddingLeft: =8
+            PaddingRight: =8
+            PaddingTop: =10
+            RadiusBottomLeft: =24
+            RadiusBottomRight: =24
+            RadiusTopLeft: =24
+            RadiusTopRight: =24
+            Width: =576
+            X: =32
+            Y: =144
+          Children:
+            - Label64:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(89, 0, 0, 1)
+                  Font: =Font.'Open Sans'
+                  FontWeight: =FontWeight.Bold
+                  Height: =55
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  PaddingLeft: =25
+                  Text: ="Roster Summary"
+                  VerticalAlign: =VerticalAlign.Bottom
+                  Width: =Parent.Width
+            - Label65:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(89, 0, 0, 1)
+                  Font: =Font.'Open Sans'
+                  Height: =40
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  PaddingLeft: =25
+                  Size: =18
+                  Text: ="Current station personnel status"
+                  Width: '=Parent.Width '
+            - Label69:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(89, 0, 0, 1)
+                  Font: =Font.'Open Sans'
+                  Height: =10
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  Text: =
+            - Available/Unvailable:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  AlignInContainer: =AlignInContainer.SetByContainer
+                  DropShadow: =DropShadow.None
+                  FillPortions: =0
+                  Height: '=Parent.Height / 2 '
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  PaddingBottom: =8
+                  PaddingLeft: =8
+                  PaddingRight: =8
+                  PaddingTop: =8
+                Children:
+                  - Available Part:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.SetByContainer
+                        DropShadow: =DropShadow.None
+                        FillPortions: =0
+                        Height: =Parent.Height
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        PaddingBottom: =8
+                        PaddingLeft: =8
+                        PaddingRight: =8
+                        PaddingTop: =8
+                        Width: =Parent.Width / 2 - 10
+                      Children:
+                        - Label66:
+                            Control: Label@2.5.1
+                            Properties:
+                              Align: =Align.Center
+                              BorderColor: =RGBA(89, 0, 0, 1)
+                              Color: =RGBA(0, 125, 71, 1)
+                              Font: =Font.'Open Sans'
+                              FontWeight: =FontWeight.Bold
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              Size: =45
+                              Text: |-
+                                =CountRows(
+                                    Filter(
+                                        'Account details',
+                                        Availability.Value = "Available"
+                                    )
+                                )
+                              Width: =100
+                        - Label68:
+                            Control: Label@2.5.1
+                            Properties:
+                              Align: =Align.Center
+                              BorderColor: =RGBA(89, 0, 0, 1)
+                              Font: =Font.'Open Sans'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =40
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              Size: =18
+                              Text: ="Available"
+                              Width: =Parent.Width
+                  - Available Part_1:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.SetByContainer
+                        DropShadow: =DropShadow.None
+                        FillPortions: =0
+                        Height: =Parent.Height
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        PaddingBottom: =8
+                        PaddingLeft: =8
+                        PaddingRight: =8
+                        PaddingTop: =8
+                        Width: =Parent.Width / 2 - 10
+                      Children:
+                        - Label66_1:
+                            Control: Label@2.5.1
+                            Properties:
+                              Align: =Align.Center
+                              BorderColor: =RGBA(89, 0, 0, 1)
+                              Color: =RGBA(145, 0, 0, 1)
+                              Font: =Font.'Open Sans'
+                              FontWeight: =FontWeight.Bold
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              Size: =45
+                              Text: |
+                                =CountRows(
+                                    Filter(
+                                        'Account details',
+                                        Availability.Value = "Unavailable"
+                                    )
+                                )
+                              Width: =100
+                        - Label68_1:
+                            Control: Label@2.5.1
+                            Properties:
+                              Align: =Align.Center
+                              BorderColor: =RGBA(89, 0, 0, 1)
+                              Font: =Font.'Open Sans'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =40
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              Size: =18
+                              Text: ="Unavailable"
+                              Width: =Parent.Width
+      - Availability Dashboard_2:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =196
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGap: =25
+            PaddingBottom: =8
+            PaddingLeft: =8
+            PaddingRight: =8
+            PaddingTop: =8
+            RadiusBottomLeft: =20
+            RadiusBottomRight: =20
+            RadiusTopLeft: =20
+            RadiusTopRight: =20
+            Width: =580
+            X: =30
+            Y: =422
+          Children:
+            - Availability Switcher_2:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  AlignInContainer: =AlignInContainer.SetByContainer
+                  DropShadow: =DropShadow.None
+                  FillPortions: =0
+                  Height: =70
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutJustifyContent: =LayoutJustifyContent.Center
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  PaddingBottom: =8
+                  PaddingLeft: =8
+                  PaddingRight: =8
+                  PaddingTop: =30
+                  Width: =Parent.Width - 30
+                Children:
+                  - Label6_2:
+                      Control: Label@2.5.1
+                      Properties:
+                        BorderColor: =RGBA(89, 0, 0, 1)
+                        Font: =Font.Arial
+                        FontWeight: =FontWeight.Semibold
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        Size: =28
+                        Text: ="My Availability"
+                        Width: =360
+                  - btnChangeAction:
+                      Control: Classic/Button@2.2.0
+                      Properties:
+                        BorderColor: =ColorFade(Self.Fill, -15%)
+                        BorderThickness: =0
+                        Color: =RGBA(139, 0, 0, 1)
+                        DisabledBorderColor: =RGBA(166, 166, 166, 1)
+                        Fill: =RGBA(255, 255, 255, 1)
+                        Font: =Font.Arial
+                        HoverBorderColor: =
+                        HoverColor: =
+                        HoverFill: =
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        OnSelect: =Set(varShowCaptainAvailabilityPopup, true)
+                        PressedBorderColor: =
+                        PressedColor: =
+                        PressedFill: =
+                        Text: ="CHANGE"
+                        Width: =180
+            - Availability Status_2:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  AlignInContainer: =AlignInContainer.SetByContainer
+                  Fill: =RGBA(242, 242, 242, 1)
+                  FillPortions: =0
+                  Height: =60
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  PaddingBottom: =8
+                  PaddingLeft: =8
+                  PaddingRight: =8
+                  PaddingTop: =8
+                  RadiusBottomLeft: =300
+                  RadiusBottomRight: =300
+                  RadiusTopLeft: =300
+                  RadiusTopRight: =300
+                  Width: =Parent.Width - 50
+                  Y: =80
+                Children:
+                  - Label2_2:
+                      Control: Label@2.5.1
+                      Properties:
+                        BorderColor: =RGBA(89, 0, 0, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =Parent.Height - 20
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        Text: |-
+                          ="Status: " & varAvailability
+                        Width: =Parent.Width - 30
+      - Current Incidents_1:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(89, 0, 0, 1)
+            Font: =Font.'Open Sans'
+            FontWeight: =FontWeight.Bold
+            Text: ="Current Incidents"
+            Width: =301
+            X: =32
+            Y: =631
+      - Incidents gallery_1:
+          Control: Gallery@2.15.0
+          Variant: Vertical
+          Properties:
+            BorderColor: =RGBA(89, 0, 0, 1)
+            Height: =434
+            Items: |
+              =SortByColumns(
+                  Filter(
+                      Incident_1,
+                      Status.Value = "Active" || Status.Value = "Resolved"
+                  ),
+                  "ID",SortOrder.Descending
+              )
+            TemplateSize: =320
+            Y: =690
+          Children:
+            - IncidentDashboard_1:
+                Control: GroupContainer@1.5.0
+                Variant: ManualLayout
+                Properties:
+                  DropShadow: =DropShadow.Semilight
+                  Height: =283
+                  RadiusBottomLeft: =20
+                  RadiusBottomRight: =20
+                  RadiusTopLeft: =20
+                  RadiusTopRight: =20
+                  Width: =562
+                  X: =34
+                  Y: =15
+                Children:
+                  - Incident ID_1:
+                      Control: Label@2.5.1
+                      Properties:
+                        BorderColor: =RGBA(89, 0, 0, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =52
+                        Size: =17
+                        Text: =ThisItem.Title
+                        Width: =500
+                        X: =20
+                        Y: =15
+                  - Address_1:
+                      Control: Label@2.5.1
+                      Properties:
+                        BorderColor: =RGBA(89, 0, 0, 1)
+                        Fill: =RGBA(234, 234, 234, 1)
+                        Font: =Font.'Open Sans'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =114
+                        PaddingLeft: =50
+                        PaddingTop: =20
+                        Size: =24
+                        Text: ="  " & ThisItem.Address
+                        VerticalAlign: =VerticalAlign.Top
+                        Y: =83
+                  - Type_1:
+                      Control: Label@2.5.1
+                      Properties:
+                        BorderColor: =RGBA(89, 0, 0, 1)
+                        Font: =Font.'Open Sans'
+                        Height: =28
+                        Text: |-
+                          =ThisItem.Class.Value
+                           & 
+                          " - " &
+                          ThisItem.Structure.Value
+                        Width: =401
+                        X: =62
+                        Y: =147
+                  - IncidentStatusBadge_1:
+                      Control: GroupContainer@1.5.0
+                      Variant: ManualLayout
+                      Properties:
+                        Height: =49
+                        RadiusBottomLeft: =100
+                        RadiusBottomRight: =100
+                        RadiusTopLeft: =100
+                        RadiusTopRight: =100
+                        Visible: =!IsBlank(ThisItem.Status.Value)
+                        Width: =150
+                        X: =390
+                        Y: =18
+                      Children:
+                        - Status Badge_2:
+                            Control: Label@2.5.1
+                            Properties:
+                              Align: =Align.Center
+                              BorderColor: =RGBA(89, 0, 0, 1)
+                              Color: =RGBA(255, 255, 255, 1)
+                              Fill: =Switch(ThisItem.Status.Value, "Active", RGBA(139, 0, 0, 1), "Resolved", RGBA(158, 158, 158, 1), "Pending", RGBA(255, 238, 218, 1), RGBA(200, 200, 200, 1))
+                              Font: =Font.'Open Sans'
+                              FontWeight: =FontWeight.Bold
+                              Height: =49
+                              Size: =22
+                              Text: =ThisItem.Status.Value
+                              Visible: =!IsBlank(ThisItem.Status.Value)
+                              Width: =150
+                  - LocationIcon_1:
+                      Control: Classic/Icon@2.5.0
+                      Properties:
+                        BorderColor: =RGBA(89, 0, 0, 1)
+                        Color: =RGBA(89, 0, 0, 1)
+                        DisplayMode: =DisplayMode.View
+                        Height: =51
+                        Icon: =Icon.Waypoint
+                        Width: =78
+                        Y: =96
+            - btnAssignUnit:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  BorderColor: =RGBA(139, 0, 0, 1)
+                  BorderThickness: =3
+                  Color: =RGBA(139, 0, 0, 1)
+                  DisabledBorderColor: =RGBA(166, 166, 166, 1)
+                  Fill: =RGBA(245, 245, 245, 1)
+                  Font: =Font.'Open Sans'
+                  Height: =50
+                  HoverBorderColor: =
+                  HoverColor: =
+                  HoverFill: =
+                  OnSelect: |-
+                    =Navigate(AssigningVolunteers, ScreenTransition.Fade, { SelectedIncident: LookUp(colCaptainAssignments, IncidentID.Value = ThisItem.Title), SelectedIncidentRecord: LookUp(Assignment, 'IncidentID: Title'.Value = ThisItem.Title), SelectedIncident_1: ThisItem })
+                  PressedBorderColor: =Self.Fill
+                  PressedColor: =Self.Fill
+                  PressedFill: =Self.Color
+                  RadiusBottomLeft: =50
+                  RadiusBottomRight: =50
+                  RadiusTopLeft: =50
+                  RadiusTopRight: =50
+                  Text: ="Assign Unit"
+                  Visible: =ThisItem.Status.Value <> "Resolved"
+                  Width: |+
+                    =253
+                  X: =319
+                  Y: =216
+            - btnConditionalReportView:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  BorderColor: =ColorFade(Self.Fill, -15%)
+                  Color: =RGBA(255, 255, 255, 1)
+                  DisabledBorderColor: =RGBA(166, 166, 166, 1)
+                  Fill: =RGBA(139, 0, 0, 1)
+                  Font: =Font.'Open Sans'
+                  Height: =50
+                  HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+                  HoverColor: =RGBA(255, 255, 255, 1)
+                  HoverFill: =ColorFade(RGBA(164, 38, 44, 1), -20%)
+                  OnSelect: "=Navigate(\n    ConfirmationPage,\n    ScreenTransition.Fade,\n    { SelectedIncidentCaptain : 'Incidents gallery_1'.Selected, SelectedIncident_1: ThisItem }\n)\n    "
+                  PressedBorderColor: =Self.Fill
+                  PressedColor: =Self.Fill
+                  PressedFill: =Self.Color
+                  RadiusBottomLeft: =50
+                  RadiusBottomRight: =50
+                  RadiusTopLeft: =50
+                  RadiusTopRight: =50
+                  Text: |+
+                    =If(
+                        ThisItem.Status.Value = "Resolved" ,
+                        "Review Report",
+                        "View Details"
+                    )
+                  Width: |+
+                    =If(
+                        ThisItem.Status.Value = "Resolved",
+                        524,   
+                        253    
+                    )
+                  X: =52
+                  Y: =216
+      - forAvailabilityPopUp_1:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(89, 0, 0, 1)
+            Fill: =RGBA(0,0,0,0.25)
+            Height: =Parent.Height
+            Visible: =varShowCaptainAvailabilityPopup
+            Width: =Parent.Width
+      - AvailabilityPopUp_1:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            Height: =212
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Vertical
+            PaddingBottom: =8
+            PaddingLeft: =8
+            PaddingRight: =8
+            PaddingTop: =8
+            RadiusBottomLeft: =50
+            RadiusBottomRight: =50
+            RadiusTopLeft: =50
+            RadiusTopRight: =50
+            Visible: =varShowCaptainAvailabilityPopup
+            Width: =476
+            X: =82
+            Y: =436
+          Children:
+            - btnAvailableStatus:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  Align: =Align.Left
+                  BorderColor: =Color.Black
+                  BorderThickness: =0
+                  Color: =RGBA(0, 0, 0, 1)
+                  DisabledBorderColor: =RGBA(166, 166, 166, 1)
+                  Fill: =RGBA(237, 237, 237, 1)
+                  Font: =Font.'Open Sans'
+                  FontWeight: =FontWeight.Bold
+                  Height: =Parent.Height / 2 - 5
+                  HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+                  HoverColor: =RGBA(255, 255, 255, 1)
+                  HoverFill: =ColorFade(RGBA(164, 38, 44, 1), -20%)
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  OnSelect: |
+                    =
+
+                    Patch(
+                        'Account details',
+                        LoggedInUser,
+                        { Availability: { Value: "Available" }
+                        }
+                    );
+                    Set(varAvailability, "Available");
+                    Set(varShowCaptainAvailabilityPopup, false)
+                  PaddingLeft: =20
+                  PressedBorderColor: =Self.Fill
+                  PressedColor: =Self.Fill
+                  PressedFill: =Self.Color
+                  Size: =35
+                  Text: ="Available"
+                  Width: =Parent.Width +5
+            - btnUnavailableStatus:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  Align: =Align.Left
+                  AlignInContainer: =AlignInContainer.Center
+                  BorderColor: =ColorFade(Self.Fill, -15%)
+                  Color: =RGBA(0, 0, 0, 1)
+                  DisabledBorderColor: =RGBA(166, 166, 166, 1)
+                  Fill: =RGBA(237, 237, 237, 1)
+                  Font: =Font.'Open Sans'
+                  FontWeight: =FontWeight.Bold
+                  Height: =Parent.Height / 2 - 5
+                  HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+                  HoverColor: =RGBA(255, 255, 255, 1)
+                  HoverFill: =ColorFade(RGBA(164, 38, 44, 1), -20%)
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  OnSelect: |-
+                    =Patch(
+                        'Account details',
+                        LoggedInUser,
+                        { Availability: { Value: "Unavailable" }
+                        }
+                    );
+                    Set(varAvailability, "Unavailable");
+                    Set(varShowCaptainAvailabilityPopup, false)
+                  PaddingLeft: =20
+                  PressedBorderColor: =Self.Fill
+                  PressedColor: =Self.Fill
+                  PressedFill: =Self.Color
+                  Size: =35
+                  Text: ="Unavailable"
+                  Width: =Parent.Width +5
+      - timerRefresh:
+          Control: Timer@2.1.0
+          Properties:
+            AutoPause: =!varRunTimer
+            AutoStart: =varRunTimer
+            BorderColor: =ColorFade(Self.Fill, -15%)
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =ColorFade(Self.BorderColor, 70%)
+            DisabledColor: =ColorFade(Self.Fill, 90%)
+            DisabledFill: =ColorFade(Self.Fill, 70%)
+            Duration: =5000
+            Fill: =RGBA(164, 38, 44, 1)
+            Font: =Font.'Open Sans'
+            HoverBorderColor: =ColorFade(Self.BorderColor, 20%)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =ColorFade(RGBA(164, 38, 44, 1), -20%)
+            OnTimerEnd: =If(varRunTimer, Refresh('Account details'))
+            OnTimerStart: =
+            PressedBorderColor: =Self.Fill
+            PressedColor: =Self.Fill
+            PressedFill: =Self.Color
+            Repeat: =true
+            Visible: =false
+            X: =152
+            Y: =10

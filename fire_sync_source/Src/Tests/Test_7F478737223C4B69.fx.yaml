@@ -1,0 +1,30 @@
+Test_7F478737223C4B69 As AppTest:
+    OnTestComplete: |-
+        =Navigate('Sign in/ sign up');
+        Set(varAuthMode, "signin");
+        Patch(
+            Assignment,
+            First(
+                Filter(Assignment, Volunteer.Value = LoggedInUser.Title)
+            ),
+            { Status: { Value: "Pending" } }
+        );
+        RemoveIf(
+            Assignment,
+            Volunteer.Value = "2" || Volunteer.Value = "3"
+        );
+    OnTestStart: |-
+        =Navigate('Sign in/ sign up');
+        Set(varAuthMode, "signin");
+        Patch(
+            Assignment,
+            First(
+                Filter(Assignment, Volunteer.Value = "1")
+            ),
+            { Status: { Value: "Pending" } }
+        );
+        RemoveIf(
+            Assignment,
+            Volunteer.Value = "2" || Volunteer.Value = "3"
+        );
+
